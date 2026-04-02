@@ -1,0 +1,14 @@
+version: "2"
+sql: 
+  - engine: postgresql
+    queries: "persistence/sqlc/queries.sql"
+    schema: "persistence/migrations/*.sql"
+    gen:
+      go:
+        package: postgres
+        out: persistence/postgres
+overrides:
+    go: null
+plugins: []
+rules: []
+options: {}
