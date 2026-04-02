@@ -22,8 +22,8 @@ func (s *Scheduler) Schedule(task Task) (uuid.UUID, error) {
 	return s.persistence.CreateTask(task)
 }
 
-func (s *Scheduler) ListTasks() ([]Task, error) {
-	return s.persistence.ListTasks(nil)
+func (s *Scheduler) ListTasks(options *ListTasksOptions) ([]Task, error) {
+	return s.persistence.ListTasks(options)
 }
 
 func (s *Scheduler) GetTask(id uuid.UUID) (Task, error) {

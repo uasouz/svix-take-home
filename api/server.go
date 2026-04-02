@@ -44,7 +44,19 @@ func (api *HTTPApi) Start() error {
 	})
 
 	api.server.GET("tasks", func(c *echo.Context) error {
-		tasks, err := api.scheduler.ListTasks()
+		options := &scheduler.ListTasksOptions{}
+
+		if c.QueryParam("status") != "" {
+			options.Status = c.QueryParam("status")
+		}
+
+		if c.QueryParam("type") != "" {
+			options.Type = scheduler.TaskType(c.QueryParam("type"))
+		}
+
+		fmt.Println(options)
+
+		tasks, err := api.scheduler.ListTasks(options)
 
 		if err != nil {
 			return c.JSON(http.StatusInternalServerError, Response{Error: err.Error()})
